@@ -14,8 +14,19 @@ That looks fine, but not really.  We could have done that with plain text.  Chor
 ``` javascript
  var chord2 = new VF.ChordSymbol()
     .addGlyphOrText('Bb')
-    .addGlyphOrText('-7', { symbolModifier: VF.ChordSymbol.symbolModifiers.SUPERSCRIPT});
+    .addGlyphOrText('-7b5', { symbolModifier: VF.ChordSymbol.symbolModifiers.SUPERSCRIPT});
+```
+We could also have explicitly added the text and glyphs:
+``` javascript
+    .addText('B').addGlyph('flat');
 ```
 
+The Chord Symbols module supports chord 18 glyphs: 
+`+-()b#/`
+result in the expected symbols, and there are also specific glyphs that can e called out with `addGlyph`:
+
+`'diminished','halfDiminished','','leftParenTall','rightParenTall','majorSeventh','leftBracket','rightBracket'`
+in addition to those mentioed above.
+ Better, but it still doesn't look like printed music.  To fix this, we need a better font.
 
 
