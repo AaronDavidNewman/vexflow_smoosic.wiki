@@ -86,9 +86,9 @@ You can sandbox these [[here](https://jsfiddle.net/AaronDavidNewman/4ucmjveL/)].
 
 ### Parenthesis:
 
-You can also put `leftParenTall` and `rightParenTall` on either side of the super/subscripts to get parenthesis on the full vertical extent of the chord.
+You can put `leftParenTall` and `rightParenTall` on either side of the super/subscripts to get parenthesis on the full vertical extent of the chord.
 
-![] (https://imgur.com/HufgfOX.png)
+![](https://imgur.com/HufgfOX.png)
 
 
 ``` javascript
@@ -101,7 +101,18 @@ var chord3 = new VF.ChordSymbol()
     .setFontSize(14);
 ```
 
+### Thing over Other Thing
 Finally, if you have an `csymDiagonalArrangementSlash` symbol in your chord, the logic will try and condense your chord - moving the left side up and to the right, and the right side down and to the left (commonly spoken as 'A over B'):
+
+![](https://imgur.com/O4XWrsi)
+
+``` javascript
+var chord2 = new VF.ChordSymbol()
+    .addGlyphOrText('C')
+    .addGlyph('majorSeventh', { symbolModifier: VF.ChordSymbol.symbolModifiers.SUPERSCRIPT})
+    .addGlyphOrText('/F');
+```
+
 
 
 
