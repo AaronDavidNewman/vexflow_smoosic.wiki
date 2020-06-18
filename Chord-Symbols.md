@@ -104,7 +104,7 @@ var chord3 = new VF.ChordSymbol()
 ### Thing over Other Thing
 Finally, if you have an `csymDiagonalArrangementSlash` symbol in your chord, the logic will try and condense your chord - moving the left side up and to the right, and the right side down and to the left (commonly spoken as 'A over B'):
 
-![](https://imgur.com/O4XWrsi)
+![](https://imgur.com/O4XWrsi.png)
 
 ``` javascript
 var chord2 = new VF.ChordSymbol()
@@ -112,7 +112,48 @@ var chord2 = new VF.ChordSymbol()
     .addGlyph('majorSeventh', { symbolModifier: VF.ChordSymbol.symbolModifiers.SUPERSCRIPT})
     .addGlyphOrText('/F');
 ```
+## But what if I want my own fonts?
+Well, sure, just like the browser fallback fonts, you can use any fonts you want.  The issue you might have is that the formatting we have is only for the default fonts.  Most English fonts will have a pretty consistent vertical baseline, but the spacing between the letters might vary, especially for longer strings or more florid typefaces.
 
+Here's an example of using a font from Google called 'Concert One'.  The formatting is a bit uneven, but for this example, at least, it works.
+
+![](https://imgur.com/3ylgv7v.png)
+
+``` css
+@import url('https://fonts.googleapis.com/css2?family=Concert+One&display=swap');
+```
+
+``` javascript
+  var chord4 = new VF.ChordSymbol()
+    .addGlyphOrText('Ab').addGlyph('dim',
+    { symbolModifier: VF.ChordSymbol.symbolModifiers.SUPERSCRIPT })    
+    .setFont('Concert One',14,'normal');
+```
+### Disable text formatting
+If the font you are using is far enough away from the defaults that the text overlaps, you can disable the text formatting.  This basically assumes you have a mono-spaced font, so the gaps between the letters may look strange but the font will be more readable.
+
+Before disable formatting:
+
+![](https://imgur.com/TbiFBge.png)
+
+After disable formatting:
+~[](https://imgur.com/yZ4kcrD.png)
+
+To disable formatting, set the following global before creating your chord symbol objects:
+
+``` javascript ```
+// before doing anything:
+VF.ChordSymbol.NOTEXTFORMAT = true;
+// ...
+
+Note the exaggerated gaps between the text and the symbols.
+
+### Adding a new text font to VexFlow
+The same utilities in VexFlow that extract glyphs from the music fonts can be used to extract the metrics from any Open-Type text font, using the following instructions:
+1. Download the font you like, and use any online utility such as [[font squirrel] (https://www.fontsquirrel.com/)] to create a .otf (open type font) file.
+2. Place the file in the project directory /tools/smufl, and run the font_fontgen.js node utility.  This will produce a .json file with the formatting you want.
+3.  Create myfont_metrics.js file in src/fonts, with the other font metrics files, using the metrics and other information in the JSON file.
+4.  Update chordSymbols.js to use the new font.
 
 
 
