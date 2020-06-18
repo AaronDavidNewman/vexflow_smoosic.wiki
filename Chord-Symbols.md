@@ -1,13 +1,13 @@
 ## Introduction
-In VexFlow, the chord change module can mix musical symbols (glyphs) and ordinary text to create chord changes, like you'd see in a jazz or pop fake book.  In order to do this, it has to combine the information about the text fonts. 
- In order to know that, it modifiers can be added to notes, just like accidentals, ornaments, and other note modifiers.  For an introduction to modifiers, see:
+In VexFlow, the chord change module can create chord change symbols, like you'd see in a jazz or pop fake book.  To do this, it formats musical symbols (glyphs) from the rendering engine along-side ordinary text.  In order to do _that_, it needs to know some detailed information about the text font you're using.  So chord changes will work best if you use one of the fonts that VexFlow knows about.  Instructions for adding additional text fonts can be found at the end of the section.
 
-https://github.com/0xfe/vexflow/wiki/The-VexFlow-Tutorial#step-3-all-about-modifiers
+## Fallback fonts
+First we'll create a couple of chord symbols using the ugly, browser-save fonts.
 
 To create a chord symbol and add it to a note [ [run](https://jsfiddle.net/AaronDavidNewman/bpg6ow3n/)]
 
 ```javascript
- var chord1 = new VF.ChordSymbol().addText('F7');
+ var chord1 = new VF.ChordSymbol().addText('B').addGlyph('b').addText('7',{ symbolModifier:VF.ChordSymbol.symbolModifiers.SUPERSCRIPT });
 // ...
 notes[0].addModifier(0,chord1);
 ```
@@ -29,7 +29,7 @@ result in the expected symbols, and they can also be called out with `addGlyph`:
 `'diminished', 'halfDiminished', 'leftParenTall', 'rightParenTall', 'majorSeventh', 'leftBracket', 'rightBracket'`,
 in addition to those mentioned above.
 
-But it still looks kind of _meh_.  To fix this, we need a better font.
+
 ## WebFonts
 The Chord Symbol module supports 2 text fonts at the time of this writing.  The one used depends on the engraving (music) font:  If you use Petaluma, the default font is 'PetalumaScript', which is the sister text font provided by Steinburg Media.  Bravura and Gonville music fonts default to RoboSlab, one of the web fonts provided by Google Fonts.  Both are provided under the SIL Open Font License.
 
@@ -56,6 +56,8 @@ To use the font in your application, just add the css to download the font to th
 Now we'll try again [ [run](https://jsfiddle.net/AaronDavidNewman/sfk6p0am/)]:
 
 That looks better!  Now that we have fonts with some good formatting, we can do some more practical applications.
+But it still looks kind of _meh_.  To fix this, we need a better font.
+
 ## Stacking
 The last few examples show a superscript.  As you'd expect, `VF.ChordSymbol.symbolModifiers.SUBSCRIPT` gives you subscript.  If you do superscript immediately followed by a subscript, the logic will align them vertically and stack them [ [run](https://jsfiddle.net/AaronDavidNewman/dtsgq087/)]:
 
