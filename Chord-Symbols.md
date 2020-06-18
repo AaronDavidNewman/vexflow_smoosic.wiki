@@ -1,8 +1,12 @@
 ## Introduction
-In VexFlow, the chord change module can create chord change symbols, like you'd see in a jazz or pop fake book.  To do this, it formats musical symbols (glyphs) from the rendering engine along-side ordinary text.  In order to do _that_, it needs to know some detailed information about the text font you're using.  So chord changes will work best if you use one of the fonts that VexFlow knows about.  Instructions for doing this, and adding additional text fonts, can be found at the later in this section.
+In VexFlow, the chord change module can create chord change symbols, like you'd see in a jazz or pop fake book.  
+
+![](https://imgur.com/oCHK9dM.png)
+
+To do this, it formats musical symbols (glyphs) from the rendering engine along-side ordinary text.  In order to do _that_, it needs to know some detailed information about the text font you're using.  So chord changes will work best if you use one of the fonts that VexFlow knows about.  Instructions for doing this, and adding additional text fonts, can be found at the later in this section.
 
 ## Fallback fonts
-First we'll create a couple of chord symbols using the ugly, browser-safe fonts.
+First we'll create a couple of chord symbols using the ugly, browser-safe fonts.  Note: this assumes you have read the VexFlow tutorial section on [ [modifiers](https://github.com/0xfe/vexflow/wiki/The-VexFlow-Tutorial#step-3-all-about-modifiers)]
 
 To create a chord symbol and add it to a note:
 
@@ -45,13 +49,13 @@ You can see the unit tests for a full menagerie of Chord Symbol features.
 ## WebFonts
 What we've done so far looks kind of 'meh.  The smaller image is a bit blurry, and the spacing between the notes isn't correct - this will cause problems for more complex formatting.  Using a supported font will fix this.
 
- The Chord Symbol module supports 2 external text fonts at the time of this writing.  The default font used depends on the engraving (music) font:  If you use the music font _**Petaluma**_, the default text font is '_**PetalumaScript**_' (both provided by Steinburg Media).  _**Bravura **_and _**Gonville **_music fonts default to _**RobotoSlab**_, one of the Roboto family of web fonts provided by Google Fonts [ [read more](https://fonts.google.com/specimen/Roboto+Slab)].  Both are provided under the SIL Open Font License [ [read more](https://www.smufl.org/fonts/)].
+ The Chord Symbol module supports 2 external text fonts at the time of this writing.  The default font used depends on the engraving (music) font:  If you use the music font _**Petaluma**_, the default text font is '_**PetalumaScript**_' (both provided by Steinburg Media).  _**Bravura**_  and _**Gonville**_ music fonts default to _**RobotoSlab**_, one of the Roboto family of web fonts provided by Google Fonts [ [read more](https://fonts.google.com/specimen/Roboto+Slab)].  Both are provided under the SIL Open Font License [ [read more](https://www.smufl.org/fonts/)].
 
 To use the fonts in your application, the simplest way is to just include the css to download the font.
 
 ``` css
 @font-face {
-  font-family: 'petaluma_script';
+  font-family: 'petalumaScript';
   src: url('https://aarondavidnewman.github.io/Smoosic/build/styles/fonts/petalumascript-webfont.woff2') format('woff2'),
     url('https://aarondavidnewman.github.io/Smoosic/build/styles/fonts/petalumascript-webfont.woff') format('woff');
   font-weight: normal;
@@ -113,7 +117,7 @@ var chord2 = new VF.ChordSymbol()
     .addGlyphOrText('/F');
 ```
 ## But what if I want my own fonts?
-Well, sure, just like the browser fallback fonts, you can use any fonts you want.  The issue you might have is that the formatting we have is only for the default fonts.  Most English fonts will have a pretty consistent vertical baseline, but the spacing between the letters might vary, especially for longer strings or more florid typefaces.
+Well, sure, just like the browser fallback fonts, you can use any fonts you want.  But you might have issues with the formatting, because VexFlow will still be using the metrics for the default fonts.  Most English fonts will have a pretty consistent vertical baseline, but the spacing between the letters might vary, especially for longer strings or more florid typefaces.
 
 Here's an example of using a font from Google called 'Concert One'.  The formatting is a bit uneven, but for this example, at least, it works.
 
@@ -137,7 +141,7 @@ Before disable formatting:
 ![](https://imgur.com/TbiFBge.png)
 
 After disable formatting:
-~[](https://imgur.com/yZ4kcrD.png)
+![](https://imgur.com/yZ4kcrD.png)
 
 To disable formatting, set the following global before creating your chord symbol objects:
 
@@ -154,6 +158,8 @@ The same utilities in VexFlow that extract glyphs from the music fonts can be us
 2. Place the file in the project directory /tools/smufl, and run the font_fontgen.js node utility.  This will produce a .json file with the formatting you want.
 3.  Create myfont_metrics.js file in src/fonts, with the other font metrics files, using the metrics and other information in the JSON file.
 4.  Update chordSymbols.js to use the new font.
+
+Note: advanceWidth and leftSideBearing are the only metrics used currently.
 
 
 
