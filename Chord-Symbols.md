@@ -4,34 +4,40 @@ In VexFlow, the chord change module can create chord change symbols, like you'd 
 ## Fallback fonts
 First we'll create a couple of chord symbols using the ugly, browser-save fonts.
 
-To create a chord symbol and add it to a note [ [run](https://jsfiddle.net/AaronDavidNewman/bpg6ow3n/)]
+To create a chord symbol and add it to a note:
 
 ```javascript
- var chord1 = new VF.ChordSymbol().addText('B').addGlyph('b').addText('7',{ symbolModifier:VF.ChordSymbol.symbolModifiers.SUPERSCRIPT });
-// ...
-notes[0].addModifier(0,chord1);
+ var chord1 = new VF.ChordSymbol().setFontSize(14).
+  .addText('B')
+  .addGlyph('b')
+  .addText('7',{ symbolModifier:VF.ChordSymbol.symbolModifiers.SUPERSCRIPT })
+  .addGlyph('b',{ symbolModifier:VF.ChordSymbol.symbolModifiers.SUPERSCRIPT });
+  .addText('5',{ symbolModifier:VF.ChordSymbol.symbolModifiers.SUPERSCRIPT });
+  // ...
+  notes[0].addModifier(0,chord1);
 ```
-That looks fine, but not really.  We could have done that with plain text.  Chord symbols are capable of formatting musical symbols (glyphs) and ordinary text in various ways.  The simplest way to do this is to create some text that contains a mix of musical symbols and text, and let the logic sort it out.  We do this with `addGlyphOrText` [ [run](https://jsfiddle.net/AaronDavidNewman/sfk6p0am/)]:
+What we just did was tell Vex to create a chord with three symbols: the letter 'B' for the text, the glyph corresponding with the accidental flat, and the number 7 in superscript. [ [run](https://jsfiddle.net/AaronDavidNewman/bpg6ow3n/)]
 
-``` javascript
+The second chord in this example shows ho you can save some typing, and let the logic choose symbols and text.  So the equivalent code would be:
+
+```javascript
  var chord2 = new VF.ChordSymbol()
-    .addGlyphOrText('Bb')
-    .addGlyphOrText('-7b5', { symbolModifier: VF.ChordSymbol.symbolModifiers.SUPERSCRIPT});
-```
-We could also have explicitly added the text and glyphs:
-``` javascript
-    .addText('B').addGlyph('flat');
+  .addGlyphOrText('Bb')
+  .addGlyphOrText('7b5',{ symbolModifier:VF.ChordSymbol.symbolModifiers.SUPERSCRIPT });
+  // ...
+  notes[1].addModifier(0,chord2);
 ```
 
-The Chord Symbols module supports chord 15 symbols: 
+The logic automatically uses the flat symbol for 'b' and text for evertything else.  
+The Chord Symbols module supports 15 symbols at present: 
 `+-()b#/`
-result in the expected symbols, and they can also be called out with `addGlyph`:
+result in the expected symbols, and these can also be specified explicitly with `addGlyph`:
 `'diminished', 'halfDiminished', 'leftParenTall', 'rightParenTall', 'majorSeventh', 'leftBracket', 'rightBracket'`,
 in addition to those mentioned above.
 
-
 ## WebFonts
-The Chord Symbol module supports 2 text fonts at the time of this writing.  The one used depends on the engraving (music) font:  If you use Petaluma, the default font is 'PetalumaScript', which is the sister text font provided by Steinburg Media.  Bravura and Gonville music fonts default to RoboSlab, one of the web fonts provided by Google Fonts.  Both are provided under the SIL Open Font License.
+What we've done so far looks kind of 'meh.  The built-in browser fonts won't scale well, and will have rendering problems with more complex formatting. 
+ The Chord Symbol module supports 2 external text fonts at the time of this writing.  The default font used depends on the engraving (music) font:  If you use the music font Petaluma, the default text font is 'PetalumaScript' (both provided by Steinburg Media).  Bravura and Gonville music fonts default to RoboSlab, one of the web fonts provided by Google Fonts.  Both are provided under the SIL Open Font License [ [read more](https://www.smufl.org/fonts/)].
 
 To use the font in your application, just add the css to download the font to the web page that displays your music.  
 
