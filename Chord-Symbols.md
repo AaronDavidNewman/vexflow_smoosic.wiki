@@ -69,12 +69,40 @@ To use the fonts in your application, the simplest way is to just include the cs
 ```
 Now we'll try again [ [run](https://jsfiddle.net/AaronDavidNewman/0em1k5jy/)]:
 
-![] (https://imgur.com/ROaXd84)
+![](https://imgur.com/ROaXd84.png)
 
 That looks better.  Now that we have fonts with some good formatting, we can do some more practical applications.
 
 ## Stacking
-The last few examples show a superscript.  As you'd expect, `VF.ChordSymbol.symbolModifiers.SUBSCRIPT` gives you subscript.  If you do superscript immediately followed by a subscript, the logic will align them vertically and stack them [ [run](https://jsfiddle.net/AaronDavidNewman/dtsgq087/)]:
+The last few examples show a superscript.  As you'd expect, `VF.ChordSymbol.symbolModifiers.SUBSCRIPT` gives you subscript.  If you do superscript immediately followed by a subscript, the logic will align them vertically and stack them.
+
+[ [run](https://jsfiddle.net/AaronDavidNewman/dtsgq087/)]:
+
+![](https://imgur.com/aVIBqR8.png)
+
+## Some more tricks
+
+You can sandbox these [[here](https://jsfiddle.net/AaronDavidNewman/4ucmjveL/)].
+
+### Parenthesis:
+
+You can also put `leftParenTall` and `rightParenTall` on either side of the super/subscripts to get parenthesis on the full vertical extent of the chord.
+
+![] (https://imgur.com/HufgfOX.png)
+
+
+``` javascript
+var chord3 = new VF.ChordSymbol()
+    .addGlyphOrText('D')
+    .addGlyph('leftParenTall')
+    .addGlyphOrText('6', { symbolModifier: VF.ChordSymbol.symbolModifiers.SUPERSCRIPT} )
+    .addGlyphOrText('9', { symbolModifier: VF.ChordSymbol.symbolModifiers.SUBSCRIPT})
+    .addGlyph('rightParenTall')
+    .setFontSize(14);
+```
+
+Finally, if you have an `csymDiagonalArrangementSlash` symbol in your chord, the logic will try and condense your chord - moving the left side up and to the right, and the right side down and to the left (commonly spoken as 'A over B'):
+
 
 
 
