@@ -141,14 +141,16 @@ Before disable formatting:
 ![](https://imgur.com/TbiFBge.png)
 
 After disable formatting:
+
 ![](https://imgur.com/yZ4kcrD.png)
 
 To disable formatting, set the following global before creating your chord symbol objects:
 
-``` javascript ```
+``` javascript 
 // before doing anything:
 VF.ChordSymbol.NOTEXTFORMAT = true;
 // ...
+```
 
 Note the exaggerated gaps between the text and the symbols.
 
