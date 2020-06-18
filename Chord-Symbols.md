@@ -1,8 +1,8 @@
 ## Introduction
-In VexFlow, the chord change module can create chord change symbols, like you'd see in a jazz or pop fake book.  To do this, it formats musical symbols (glyphs) from the rendering engine along-side ordinary text.  In order to do _that_, it needs to know some detailed information about the text font you're using.  So chord changes will work best if you use one of the fonts that VexFlow knows about.  Instructions for adding additional text fonts can be found at the end of the section.
+In VexFlow, the chord change module can create chord change symbols, like you'd see in a jazz or pop fake book.  To do this, it formats musical symbols (glyphs) from the rendering engine along-side ordinary text.  In order to do _that_, it needs to know some detailed information about the text font you're using.  So chord changes will work best if you use one of the fonts that VexFlow knows about.  Instructions for doing this, and adding additional text fonts, can be found at the later in this section.
 
 ## Fallback fonts
-First we'll create a couple of chord symbols using the ugly, browser-save fonts.
+First we'll create a couple of chord symbols using the ugly, browser-safe fonts.
 
 To create a chord symbol and add it to a note:
 
@@ -16,9 +16,9 @@ To create a chord symbol and add it to a note:
   // ...
   notes[0].addModifier(0,chord1);
 ```
-What we just did was tell Vex to create a chord with three symbols: the letter 'B' for the text, the glyph corresponding with the accidental flat, and the number 7 in superscript. [ [run](https://jsfiddle.net/AaronDavidNewman/bpg6ow3n/)]
+What we just did was tell Vex to create a chord with three symbols: the letter 'B' for the key, the glyph corresponding with the accidental flat, and the number 7 in superscript. [ [run](https://jsfiddle.net/AaronDavidNewman/bpg6ow3n/)]
 
-The second chord in this example shows ho you can save some typing, and let the logic choose symbols and text.  So the equivalent code would be:
+The second chord in this example shows how you can save some typing, and let the logic choose symbols and text.  So the equivalent code would be:
 
 ```javascript
  var chord2 = new VF.ChordSymbol()
@@ -30,16 +30,20 @@ The second chord in this example shows ho you can save some typing, and let the 
 
 The logic automatically uses the flat symbol for 'b' and text for evertything else.  
 The Chord Symbols module supports 15 symbols at present: 
+
 `+-()b#/`
-result in the expected symbols, and these can also be specified explicitly with `addGlyph`:
-`'diminished', 'halfDiminished', 'leftParenTall', 'rightParenTall', 'majorSeventh', 'leftBracket', 'rightBracket'`,
-in addition to those mentioned above.
+
+result in the expected symbols, and other symbols can be specified explicitly with `addGlyph`:
+
+`'diminished', 'halfDiminished', 'leftParenTall', 'rightParenTall', 'majorSeventh', 'leftBracket', 'rightBracket'`
+
+You can see the unit tests for a full menagerie of Chord Symbol features.
 
 ## WebFonts
 What we've done so far looks kind of 'meh.  The built-in browser fonts won't scale well, and will have rendering problems with more complex formatting. 
- The Chord Symbol module supports 2 external text fonts at the time of this writing.  The default font used depends on the engraving (music) font:  If you use the music font Petaluma, the default text font is 'PetalumaScript' (both provided by Steinburg Media).  Bravura and Gonville music fonts default to RoboSlab, one of the web fonts provided by Google Fonts.  Both are provided under the SIL Open Font License [ [read more](https://www.smufl.org/fonts/)].
+ The Chord Symbol module supports 2 external text fonts at the time of this writing.  The default font used depends on the engraving (music) font:  If you use the music font _**Petaluma**_, the default text font is '_**PetalumaScript**_' (both provided by Steinburg Media).  _**Bravura **_and _**Gonville **_music fonts default to _**RobotoSlab**_, one of the Roboto family of web fonts provided by Google Fonts [ [read more](https://fonts.google.com/specimen/Roboto+Slab)].  Both are provided under the SIL Open Font License [ [read more](https://www.smufl.org/fonts/)].
 
-To use the font in your application, just add the css to download the font to the web page that displays your music.  
+To use the fonts in your application, the simplest way is to just include the css to download the font.
 
 ``` css
 @font-face {
