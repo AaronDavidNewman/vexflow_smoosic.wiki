@@ -18,7 +18,8 @@ To create a chord symbol and add it to a note:
 ```
 What we just did was tell Vex to create a chord with three symbols: the letter 'B' for the key, the glyph corresponding with the accidental flat, and the number 7 in superscript. [ [run](https://jsfiddle.net/AaronDavidNewman/bpg6ow3n/)]
 
-![Simple chord, bad font](https://imgur.com/yLBUhzu)
+
+![](https://imgur.com/nIzD2lW.png)
 
 The second chord in this example shows how you can save some typing, and let the logic choose symbols and text.  So the equivalent code would be:
 
@@ -42,7 +43,8 @@ result in the expected symbols, and other symbols can be specified explicitly wi
 You can see the unit tests for a full menagerie of Chord Symbol features.
 
 ## WebFonts
-What we've done so far looks kind of 'meh.  The built-in browser fonts won't scale well, and will have rendering problems with more complex formatting. 
+What we've done so far looks kind of 'meh.  The smaller image is a bit blurry, and the spacing between the notes isn't correct - this will cause problems for more complex formatting.  Using a supported font will fix this.
+
  The Chord Symbol module supports 2 external text fonts at the time of this writing.  The default font used depends on the engraving (music) font:  If you use the music font _**Petaluma**_, the default text font is '_**PetalumaScript**_' (both provided by Steinburg Media).  _**Bravura **_and _**Gonville **_music fonts default to _**RobotoSlab**_, one of the Roboto family of web fonts provided by Google Fonts [ [read more](https://fonts.google.com/specimen/Roboto+Slab)].  Both are provided under the SIL Open Font License [ [read more](https://www.smufl.org/fonts/)].
 
 To use the fonts in your application, the simplest way is to just include the css to download the font.
@@ -65,10 +67,11 @@ To use the fonts in your application, the simplest way is to just include the cs
 }
 
 ```
-Now we'll try again [ [run](https://jsfiddle.net/AaronDavidNewman/sfk6p0am/)]:
+Now we'll try again [ [run](https://jsfiddle.net/AaronDavidNewman/0em1k5jy/)]:
 
-That looks better!  Now that we have fonts with some good formatting, we can do some more practical applications.
-But it still looks kind of _meh_.  To fix this, we need a better font.
+![] (https://imgur.com/ROaXd84)
+
+That looks better.  Now that we have fonts with some good formatting, we can do some more practical applications.
 
 ## Stacking
 The last few examples show a superscript.  As you'd expect, `VF.ChordSymbol.symbolModifiers.SUBSCRIPT` gives you subscript.  If you do superscript immediately followed by a subscript, the logic will align them vertically and stack them [ [run](https://jsfiddle.net/AaronDavidNewman/dtsgq087/)]:
