@@ -1,5 +1,6 @@
 ## Introduction
-In VexFlow, chord change modifiers can be added to notes, in a similar way to accidentals, ornaments, and other note modifiers.  For an introduction to modifiers, see:
+In VexFlow, the chord change module can mix musical symbols (glyphs) and ordinary text to create chord changes, like you'd see in a jazz or pop fake book.  In order to do this, it has to combine the information about the text fonts. 
+ In order to know that, it modifiers can be added to notes, just like accidentals, ornaments, and other note modifiers.  For an introduction to modifiers, see:
 
 https://github.com/0xfe/vexflow/wiki/The-VexFlow-Tutorial#step-3-all-about-modifiers
 
@@ -28,7 +29,7 @@ result in the expected symbols, and they can also be called out with `addGlyph`:
 `'diminished', 'halfDiminished', 'leftParenTall', 'rightParenTall', 'majorSeventh', 'leftBracket', 'rightBracket'`,
 in addition to those mentioned above.
 
-Better, but it still doesn't look like printed music.  To fix this, we need a better font.
+But it still looks kind of _meh_.  To fix this, we need a better font.
 ## WebFonts
 The Chord Symbol module supports 2 text fonts at the time of this writing.  The one used depends on the engraving (music) font:  If you use Petaluma, the default font is 'PetalumaScript', which is the sister text font provided by Steinburg Media.  Bravura and Gonville music fonts default to RoboSlab, one of the web fonts provided by Google Fonts.  Both are provided under the SIL Open Font License.
 
