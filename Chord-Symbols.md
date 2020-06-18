@@ -18,6 +18,8 @@ To create a chord symbol and add it to a note:
 ```
 What we just did was tell Vex to create a chord with three symbols: the letter 'B' for the key, the glyph corresponding with the accidental flat, and the number 7 in superscript. [ [run](https://jsfiddle.net/AaronDavidNewman/bpg6ow3n/)]
 
+![Simple chord, bad font](https://imgur.com/yLBUhzu)
+
 The second chord in this example shows how you can save some typing, and let the logic choose symbols and text.  So the equivalent code would be:
 
 ```javascript
