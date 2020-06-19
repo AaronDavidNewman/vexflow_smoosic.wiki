@@ -20,7 +20,7 @@ To create a chord symbol and add it to a note:
   // ...
   notes[0].addModifier(0,chord1);
 ```
-What we just did was tell Vex to create a chord with three symbols: the letter 'B' for the key, the glyph corresponding with the accidental flat, and the number 7 in superscript. [ [run](https://jsfiddle.net/AaronDavidNewman/bpg6ow3n/)]
+What we just did was tell Vex to create a chord with three symbols: the letter 'B' for the key, the glyph corresponding with the accidental flat, and the chord extension '7b5' in superscript. [ [run](https://jsfiddle.net/AaronDavidNewman/bpg6ow3n/)]
 
 
 ![](https://imgur.com/nIzD2lW.png)
@@ -71,6 +71,11 @@ To use the fonts in your application, the simplest way is to just include the cs
 }
 
 ```
+VexFlow will try to use 'robotoSlab' or 'petalumaScript' font, and fall back to 'Times' or 'Arial' respectively.  You can also set the font explicitly for each chord, with this or any font you choose (see below on non-standard fonts):
+``` javascript
+var chord = new VF.ChordSymbol().setFont('robotoSlab',15,'normal').addGlyphOrText('Bb7');
+```
+
 Now we'll try again [ [run](https://jsfiddle.net/AaronDavidNewman/0em1k5jy/)]:
 
 ![](https://imgur.com/ROaXd84.png)
@@ -116,6 +121,27 @@ var chord2 = new VF.ChordSymbol()
     .addGlyph('majorSeventh', { symbolModifier: VF.ChordSymbol.symbolModifiers.SUPERSCRIPT})
     .addGlyphOrText('/F');
 ```
+
+### Chord symbol position
+Chords can be left/right justified horizontally.  They can also be placed either above or below.  Below may work nicely for music theory or figured base (My music theory years are far behind me so I'm not quite sure if these are right) [ [run](https://jsfiddle.net/AaronDavidNewman/zmdgtku1/)]:
+https://imgur.com/lpsfnWT.png
+
+``` javascript
+
+chords.push(new VF.ChordSymbol()
+  .setVertical('bottom')
+  .addText('I')
+  .addTextSuperscript('6')
+  .addTextSubscript('4'));
+// ...
+chords.push(new VF.ChordSymbol()
+  .addLine(12)
+  .setVertical('bottom'));
+
+```
+
+You can also double stack on the top or the bottom.  See the unit test cases for an example.
+
 ## But what if I want my own fonts?
 Well, sure, just like the browser fallback fonts, you can use any fonts you want.  But you might have issues with the formatting, because VexFlow will still be using the metrics for the default fonts.  Most English fonts will have a pretty consistent vertical baseline, but the spacing between the letters might vary, especially for longer strings or more florid typefaces.
 
