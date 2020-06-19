@@ -124,7 +124,8 @@ var chord2 = new VF.ChordSymbol()
 
 ### Chord symbol position
 Chords can be left/right justified horizontally.  They can also be placed either above or below.  Below may work nicely for music theory or figured base (My music theory years are far behind me so I'm not quite sure if these are right) [ [run](https://jsfiddle.net/AaronDavidNewman/zmdgtku1/)]:
-https://imgur.com/lpsfnWT.png
+
+![](https://imgur.com/lpsfnWT.png)
 
 ``` javascript
 
