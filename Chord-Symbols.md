@@ -183,7 +183,7 @@ Note the exaggerated gaps between the text and the symbols.
 
 ### Adding a new text font to VexFlow
 The same utilities in VexFlow that extract glyphs from the music fonts can be used to extract the metrics from any Open-Type text font, using the following instructions:
-1. Download the font you like, and use any online utility such as [[font squirrel] (https://www.fontsquirrel.com/)] to create a .otf (open type font) file.
+1. Download the font you like, and use any online utility such as [[font squirrel](https://www.fontsquirrel.com/)] to create a .otf (open type font) file.
 2. Place the file in the project directory /tools/smufl, and run the font_fontgen.js node utility.  This will produce a .json file with the formatting you want.
 3.  Create myfont_metrics.js file in src/fonts, with the other font metrics files, using the metrics and other information in the JSON file.
 4.  Update chordSymbols.js to use the new font.
