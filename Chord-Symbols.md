@@ -6,7 +6,7 @@ In VexFlow, the chord change module can create chord change symbols, like you'd 
 To do this, it formats musical symbols (glyphs) from the rendering engine along-side ordinary text.  In order to do _that_, it needs to know some detailed information about the text font you're using.  So chord changes will work best if you use one of the fonts that VexFlow knows about.  Instructions for doing this, and adding additional text fonts, can be found later in this section.
 
 ## Fallback fonts
-First we'll create a couple of chord symbols using the ugly, browser-safe fonts.  Note: this assumes you have read the VexFlow tutorial section on [[modifiers](https://github.com/0xfe/vexflow/wiki/The-VexFlow-Tutorial#step-3-all-about-modifiers)]
+First we'll create a couple of chord symbols using the ugly, browser-safe fonts.  Note: this assumes you have read the VexFlow tutorial section on [modifiers](https://github.com/0xfe/vexflow/wiki/The-VexFlow-Tutorial#step-3-all-about-modifiers)
 
 To create a chord symbol and add it to a note:
 
