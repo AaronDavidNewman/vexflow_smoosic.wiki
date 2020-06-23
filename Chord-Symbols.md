@@ -87,7 +87,7 @@ The last few examples show a superscript.  As you'd expect, `VF.ChordSymbol.symb
 
 [[run](https://jsfiddle.net/AaronDavidNewman/dtsgq087/)]:
 
-![](https://imgur.com/a/m85zglw.png)
+![](https://imgur.com/07rgGF8.png)
 
 ## Some more tricks
 
