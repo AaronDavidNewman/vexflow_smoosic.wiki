@@ -20,7 +20,7 @@ To create a chord symbol and add it to a note:
   // ...
   notes[0].addModifier(0,chord1);
 ```
-What we just did was tell Vex to create a chord with three symbols: the letter 'B' for the key, the glyph corresponding with the accidental flat, and the chord extension '7b5' in superscript. [ [run](https://jsfiddle.net/AaronDavidNewman/bpg6ow3n/)]
+What we just did was tell Vex to create a chord with three symbols: the letter 'B' for the key, the glyph corresponding with the accidental flat, and the chord extension '7b5' in superscript. [[run](https://jsfiddle.net/AaronDavidNewman/bpg6ow3n/)]
 
 
 ![](https://imgur.com/nIzD2lW.png)
@@ -35,7 +35,7 @@ The second chord in this example shows how you can save some typing, and let the
   notes[1].addModifier(0,chord2);
 ```
 
-The logic automatically uses the flat symbol for 'b' and text for evertything else.  
+The logic automatically uses the flat symbol for 'b' and text for everything else. 
 The Chord Symbols module supports 15 symbols at present: 
 
 `+-()b#/`
