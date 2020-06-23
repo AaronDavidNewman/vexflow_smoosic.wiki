@@ -13,9 +13,9 @@ To create a chord symbol and add it to a note:
 ```javascript
  var chord1 = new VF.ChordSymbol().setFontSize(14).
   .addText('B')
-  .addGlyph('b')
+  .addGlyph('accidentalFlat')
   .addText('7',{ symbolModifier:VF.ChordSymbol.symbolModifiers.SUPERSCRIPT })
-  .addGlyph('b',{ symbolModifier:VF.ChordSymbol.symbolModifiers.SUPERSCRIPT });
+  .addGlyph('accidentalFlat',{ symbolModifier:VF.ChordSymbol.symbolModifiers.SUPERSCRIPT });
   .addText('5',{ symbolModifier:VF.ChordSymbol.symbolModifiers.SUPERSCRIPT });
   // ...
   notes[0].addModifier(0,chord1);
