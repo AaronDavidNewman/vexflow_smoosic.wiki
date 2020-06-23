@@ -111,7 +111,7 @@ var chord3 = new VF.ChordSymbol()
 ```
 
 ### Thing over Other Thing
-Finally, if you have an `csymDiagonalArrangementSlash` symbol in your chord, the logic will try to condense your chord - moving the left side up and to the right, and the right side down and to the left (commonly spoken as 'A over B'):
+Finally, if you have an `csymDiagonalArrangementSlash` symbol in your chord, the logic will try to condense your chord - moving the left side up and to the right, and the right side down and to the left (commonly spoken as 'C over F'):
 
 ![](https://imgur.com/O4XWrsi.png)
 
