@@ -85,9 +85,9 @@ That looks better.  Now that we have fonts with some good formatting, we can do 
 ## Stacking
 The last few examples show a superscript.  As you'd expect, `VF.ChordSymbol.symbolModifiers.SUBSCRIPT` gives you subscript.  If you do superscript immediately followed by a subscript, the logic will align them vertically and stack them.
 
-[ [run](https://jsfiddle.net/AaronDavidNewman/dtsgq087/)]:
+[[run](https://jsfiddle.net/AaronDavidNewman/dtsgq087/)]:
 
-![](https://imgur.com/aVIBqR8.png)
+![](https://imgur.com/a/m85zglw.png)
 
 ## Some more tricks
 
